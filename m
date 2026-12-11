@@ -1,90 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797018143;
-	b=dh0AJ8Urz4YV0oB/ivYX+SWMmXUv10EA2XmSsjVnfl7tBQmJygHoMGsPQAceMX34p3nS
-	 UdHIh3JqDCABq5dfWDR837hDJvSJBKJ9BVHqgtJS62QUVq4uNLt3Md7Q19UcE5P6rEonH
-	 j2NCMwChoUjJ1T1hOQIjpLZSbFFUIgSKI62TJDu9O4nRGY5e/eFz7SuJde9iC7tAykQ58
-	 ZmDGD2HtL5IyjUGMsXFDo+dStHsqhlF203rqs3l/VuoAXRks891uTRtFuP68FKoFDz35u
-	 vp7jWPRRXG+ueCM9u104ypjZvP/L0gHb4i79XuI4PBXhqJqEVlDVnf2a0lUZribSb5Q==
+	t=1797018150;
+	b=Knmf2lD+Dzl8D71VHLLSQrNEW0uyT5HKMTaiLDV1c4eoS96nCIc+v4aOkcTc5wZkiWzp
+	 /bEektuOw3pprWmxZNnpQFf648AMSWnggwtsbmN3azjHsGqLoMEszrHTznp4Vb/Wk3vtA
+	 PEdLzaIZyYxMxIWMMd2q0fDFi51f5Y76R8ySV6HLsJFlCEDC4PzV4QOB1ciZkQaXGzhqj
+	 2Kq76xVCCyTMMCp56XaRqms5+x4o6IVdI6G1jwgYKjZyDmTmchuR+y4Ia6RMhr8ys/YxP
+	 gijnWkLD76IrNhbnQt0mWUnFmVpJ6OJIpzC9MbHvX7C73jog7u0xUWyGEfMkzieBQ7A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797018143;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797018150;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:Subject:Date:Message-Id:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer;
-	bh=LcgIdMCOeqPeusZcKY6FCQcGifJtC6RQvoktsCEDIQg=;
-	b=gaQHPx77unPYkBe988kgbR6ygfhnONY3QFSB9tBE4piFhUCREjgaM8qG61zUoa8kGuYE
-	 aIzD206s0mi2zlr74xq7dZoBeEbXvSTLBsQYipZegh/opDoTS3z0CwNBUOzLwyccEfC9u
-	 kwmAmugc1gnhbhEjHBEPKH8GjHLJmsPrteMkGi+DH0KYj7VFbF+VLl90M3NFUfp/okilX
-	 HjnZ5vDrTh1WhLmVYluip2EfP4ntqcWwlWwvW/zxQHoHfueBoYAvA3j9I5vZS1cm0PuuS
-	 ibaHJV53FVVQfntApVt2TiC98BzQX8gLG7+X2qwVzkROe/RLw+LA908BDDBhjWY33/A==
+	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer;
+	bh=cA4SJFhrxV/RrPuyXLjudqRdXEZxTb3Et1xMGpiForo=;
+	b=rG4x5Vmv2Rz7hn6X9uT0F3Mk6cTZILXPB3NKsVkpWBjJ7CXijp/br2SYhknqztYpPj3w
+	 v6fORvRJyfijl8tL8dX5AORy1GOOrSn2CObchm44uckdDjkEfof+XIV80wgF/EJBT6Qir
+	 b7Ff/m2LSB805uYLYWjrfJ0nX+EdB3rHJrpB6bohCojiepzMvOjVHRELdG3Qe/WplDAVj
+	 WREeSksY7VAnpG5Su0HLDrQ/I2Myb6fZxLF+zaMjIudBs85VmUwClcGC438oquGb0McF0
+	 OdjGLFFwNzGtbbK230O3ZChnpWh80cf4ShgFjlzf5rZ4AAs8YSN2HTh0DTJztO45Reg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rPjxxyYs;
-	arc=none smtp.remote-ip=209.85.221.50
-Received: from mail-wr1-f50.google.com (mail-wr1-f50.google.com [209.85.221.50])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=U7JYB4xV;
+	arc=none smtp.remote-ip=209.85.128.42
+Received: from mail-wm1-f42.google.com (mail-wm1-f42.google.com [209.85.128.42])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C4E83606A329
-	for <virtio-fs@lists.linux.dev>; Fri, 11 Dec 2026 19:42:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C4E83606A329
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7904606A692
+	for <virtio-fs@lists.linux.dev>; Fri, 11 Dec 2026 19:42:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E7904606A692
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rPjxxyYs
-Received: by mail-wr1-f50.google.com with SMTP id ffacd0b85a97d-48dee593f18so949643f8f.3
-        for <virtio-fs@lists.linux.dev>; Fri, 11 Dec 2026 11:42:22 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=U7JYB4xV
+Received: by mail-wm1-f42.google.com with SMTP id 5b1f17b1804b1-4a9a8d6cea8so10063315e9.1
+        for <virtio-fs@lists.linux.dev>; Fri, 11 Dec 2026 11:42:28 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797018141; x=1797622941; darn=lists.linux.dev;
-        h=cc:to:content-transfer-encoding:content-type:mime-version
-         :message-id:date:subject:from:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=LcgIdMCOeqPeusZcKY6FCQcGifJtC6RQvoktsCEDIQg=;
-        b=rPjxxyYs1adrgtdhqTy3Gh+wuE2Eh0GDgqlVsBDOA9teHVpcuSE8k4Bn5quvXJcxbl
-         pHRdCai2msE/2/K3SyTmNKH7lu845f7gVupAYhIiKq547zQ2FB6oz3qIBrLXnAkmXOTa
-         7HlnO66MApJh2JTkch7n1YtAEf8+L7V0M7t6Rsc6QiZ6uyYf0lqw8zb1mnfzxIE4U7Ps
-         3ebKaXwN9Go/5ZCiYzSr4++WRmvUH/+UkL7iF/gdnQj/qFjVlXq/qKLGb3bzKtSvQVIP
-         Lb5odXy4zcJO9jkxUhQwyXM61zaCs1mq+hyk5QGcU7b2g2y98BQRBuDLyC+mK9kBhhvJ
-         JVvQ==
+        d=gmail.com; s=20260707; t=1797018147; x=1797622947; darn=lists.linux.dev;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=cA4SJFhrxV/RrPuyXLjudqRdXEZxTb3Et1xMGpiForo=;
+        b=U7JYB4xVm41Vwj2228Gaxn+VNQZKCSgdYqggOunXGMfgsFm3oK0qv4jw5Pj85n5Nj6
+         2ieZPtCBqmMsuMn0x1TJOXEp+nZO2diOElGdMG4jeg4Tmsa4uM9uHp+iU4N6FYkkVoe4
+         6YAiOrirp0pJuo90LXzKezzAblQoYMCXkFOzPYIdKpHWfFTSOZBtgZn4f4sNtOk8xa80
+         iA6MKMB8lKZzU1Li6ygDJB0vt9IEdg+6Oiy+5z6HtdBT45Y7IXsG2mQLZRWADoAlfFt4
+         LGqIxtghxBmVnyPtb4V82MxE+MjLEgDfTqWy4On6VRX4JIGQbFhYqDNWFMz+aBrqtXpt
+         FTlQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797018141; x=1797622941;
-        h=cc:to:content-transfer-encoding:content-type:mime-version
-         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=LcgIdMCOeqPeusZcKY6FCQcGifJtC6RQvoktsCEDIQg=;
-        b=PgMUuTXPW9ZKyRPL7EcmkPh2XrVPQEJA5XbBwGJV38XjfWEVFSBZLSC5j26Y7L6cB0
-         79USyR8FAwFPZI+dCiBYZSY5JuP2BFNbupQazPwyTkV/v6vz9b3spMWICz37EvnJhRAd
-         laiNxZZrBhW2CnGHmx4B2gSi1Y2V/54ImkorQi8rSja2xmkjc4UfKUT9+G1y0au/zfNc
-         iJEXFUdWPOnPjhProMLLBEsf9+OdXhv/jzbAeS9LdG+1QTwHolbcKqTPw6wMJMv7XYH9
-         DIG1qM4g3pcjhBIHJuq2+78vm38HT557rCqjaC0l6DmzbmPRG8k020UYVaLPS9gJvr8Z
-         b9Gw==
-X-Forwarded-Encrypted: i=1; AL+hErHNMY0QnE5AKSlLYd1VWlCQs48VSwPWmajHjauKQ7oh6CQlkFuMMqy58sN7riRIClF5fEYSsJ2+UnI=@lists.linux.dev
-X-Gm-Message-State: AB4q+uFZNn9iK0fJv1tIft0RW/K/EVup7LgSE4B67gMBcy+5hPLkWdru
-	QZQZmkkMnZSQj9LR1VfbdXsfSBAHR9nPNMmRyOXKNW1Hx6NIZwNn/VEX
-X-Gm-Gg: AZFdTZfqyiKSB/ozAWcyxeJ3ewqMuda70UDc0pcCE30Eoo8MwxRbxB4QslSdMrSbx0U
-	NvPUr6JHp0ITp2zt8Semuk7XFKiIdCbeczWCSBCTN6YhnYqcGlV2urWhUpgQJEAAU60+ANaWui9
-	VzKAH12Lu4cC0bqj3C1j975h8YtDadaVB0vuRBaLJsqNn7KFhDNTwxA7thizjbW/J+BtuklIRlI
-	2kr58DHetMuJ3OtWrfY1K4ER7HqX/GovZKxRLKHhrCorl7HEvV14sNcrKV2zMQFBAmWfpYlHMjy
-	v4b0qgBJ6mJwrENeaP7cMDTzLNFKv1f69i3Ikkwsgdo0JMBjicavKPZS3n48UeuOYcAz37QJBBC
-	Ne8sj89jShajM1hAz6UQGhXnCjQQKdaEQ2zfAtHM8VSxU2HJIP2T77AqZ94OJcfx/6e2qgQv//H
-	zkIr2VwQhaV4JQyo3Yue0kn+u925JGifKBFXLPdDhC7gIeV1JvoJRZpniwtaZplmhHhrLe2XLyr
-	T1kcm722McxTi7ktjcOsXCu98gJ9xNohmDKnUrkZP1qeVWhGLgQwMhk7IHj29cmYpaN1A4lMB8w
-	cUtp+NE14Bdub6+W+4HdhQ37XXoOMmlX7B9oBc5TOf2fn9WNimaqZfYMsOo5QBoh+lAurpD8chx
-	vWxqWXlaWW24wNK4JgLx89jDk3gM0Pb8Y1We1/6OWTfGSW4DvRPed4w11GwM+Gp1SdnIbCcxsG4
-	Ov1IvqknphaX3CZUj+9e7+gsfdna1+fA0axqgEd8vPX69w3HjhO0gJpYsE9bUaRZYKNw==
-X-Received: by 2002:a05:6000:2c0c:b0:4ab:6077:32a5 with SMTP id ffacd0b85a97d-4e33ed50aa8mr6575862f8f.30.1797018141021;
-        Fri, 11 Dec 2026 11:42:21 -0800 (PST)
+        d=1e100.net; s=20260707; t=1797018147; x=1797622947;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=cA4SJFhrxV/RrPuyXLjudqRdXEZxTb3Et1xMGpiForo=;
+        b=FlmE2DGEw182RaZWLWLHqYs48YVnj0YKoS3ZV3rHd6c8fawyFweOPmx4BwR98H7x8r
+         l+kuShrGEVQ+I+xNr81j8xNeuROMeN+utpsU7ZN/lFuAq7aZh6VhA2Kx4zfyQixxNDtm
+         Hmig27boEahshfu5PIGZwPOP6Cj9WPz0ffm0SvK4X23qkY88/7oO+36LC2uXfpkU9E1C
+         AlAPcSwCxaRgFud8BmRtWJntE79WcJv9W+lI0mmFmis67cKu9GJ8gita3a3PjeV+7YrZ
+         2mGQpBJpvfvI9G2Jc/Cm2yZAxGoRl+56le3MDAdQp3Wcj5e7ZY90VJIi7bX4alupexYV
+         zzVA==
+X-Forwarded-Encrypted: i=1; AL+hErHonVI5WzxtbcfcElPqWZMv2sNvNu/VzpM/04o/CCpf7WGy/cct0n847r+lMyZ9gjXRWVrzT1YeuEE=@lists.linux.dev
+X-Gm-Message-State: APuU4Z9HKx7GZQDDOUBcDjT1LULZZPov8xUPIJjLYijLt66ye+tNp/2e
+	jSUbBDgfOYU0HHiNDv75qtw7JN5RKYnXfv7Kb4xJV8hvlZZYasDSZ25q
+X-Gm-Gg: AZFdTZdLnNOpEqIl3rChuuEG0xDkrQw4ItS8f0RasPkRPCYf6uHYEonbD7KnTEWndV1
+	bnhv4ij/MutSTVIDvrbXWeYMCWmKJu70kskcHTKkCZxicV/iLuN5R0U1wOhxhIHOWLBc8lfkk79
+	P5AMNm3MAahmTIlGx1fpaq81tA+94hrIZt/SHHhbdFl3h6C7Q6GbGnJXyn0Le0GSHe7Q/kmeO0V
+	Dq4Dp4NrMcLrkppWwAqKLHC5naWgfep2H6YeFp9ARJyfXYPRq2B7YQsImWegifjZhnUyq+DYPYs
+	r/8ilFwLAK0dr7SlghQXjivKcP3XEH7z04gDUb1opd5HKfVswaxxWZAo+9L6AJAQLsVd6lf8VQo
+	xrOcaWMVz8ayCjysNqpesrceu/n0vXo6KFcU5+DoVNuI89ynWJ8J+9AoSH7NVbBAkIbw6ZLUHYj
+	2hnQLHnPmxQKxXx2gue94M6GCnEU0BsSTSA4UWW5V/N0pvn4ym5HR5bmWx3+ttqOVfcGlbRG/MC
+	jG8LdVCyhaLhzSkVzElyohnMU/IJWzu57voXqvNHUX/ccMIPYTfbYFbXN0oWq+nCuIRyp9zidfc
+	VSC6ttNSP7MNTyR060FRLbarfElCV60NyvGSZd+PClOtZXRjxiY8L0F5/KKzhuAlf1LE0T3M6Kd
+	n+8NQJzlcQA+/Fp0JfPrVUvJtjDHstXErO59lLIoHGMKzS+fH+9p6ORTYYr5vwNKkPKyvu4I7G7
+	lwWkOPJR140D1+350FNd4uYMjfoW/wTvdMUPsbATGjvbVWPN5Z0GG5p1qkOccQRhSjbw==
+X-Received: by 2002:a05:600c:a5a6:b0:4bb:643e:3b8a with SMTP id 5b1f17b1804b1-4bc31993405mr6880395e9.17.1797018147256;
+        Fri, 11 Dec 2026 11:42:27 -0800 (PST)
 Received: from 1.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.ip6.arpa (adijon-651-1-102-98.w86-204.abo.wanadoo.fr. [86.204.145.98])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e3418b366csm7909878f8f.16.2026.12.11.11.42.19
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e3418b366csm7909878f8f.16.2026.12.11.11.42.25
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 11 Dec 2026 11:42:20 -0800 (PST)
+        Fri, 11 Dec 2026 11:42:26 -0800 (PST)
 From: Lachlan MacKenzie <lachlanmackenzie1234@gmail.com>
-Subject: [RFC PATCH 0/3] fuse, virtiofs: reclaim unused inodes at a
- connection watermark
-Date: Fri, 11 Dec 2026 20:40:06 +0100
-Message-Id: <20261211-inode-budget-send-v1-0-9558180a3c8e@gmail.com>
+Date: Fri, 11 Dec 2026 20:40:09 +0100
+Subject: [RFC PATCH 3/3] Documentation: virtiofs: describe the connection
+ inode watermark
 X-Mailing-List: virtio-fs@lists.linux.dev
 List-Id: <virtio-fs.lists.linux.dev>
 List-Post: <mailto:virtio-fs@lists.linux.dev>
@@ -96,10 +96,9 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/6tWKk4tykwtVrJSqFYqSi3LLM7MzwNyDHUUlJIzE
- vPSU3UzU4B8JSMDIzNDI0ND3cy8/JRU3aTSlPTUEt3i1LwUXQsjMxPztFTTJFPLZCWgvoKi1LT
- MCrCZ0UpBbs4gsQDHEGcPpViIbHFpUlZqcgnIWKXaWgBDknuwgwAAAA==
-X-Change-ID: 20261211-inode-budget-send-82647fe5b59c
+Message-Id: <20261211-inode-budget-send-v1-3-9558180a3c8e@gmail.com>
+References: <20261211-inode-budget-send-v1-0-9558180a3c8e@gmail.com>
+In-Reply-To: <20261211-inode-budget-send-v1-0-9558180a3c8e@gmail.com>
 To: Miklos Szeredi <miklos@szeredi.hu>, 
  Alexander Viro <viro@zeniv.linux.org.uk>, 
  Christian Brauner <brauner@kernel.org>, Jan Kara <jack@suse.cz>, 
@@ -115,107 +114,85 @@ Cc: fuse-devel@lists.linux.dev, linux-kernel@vger.kernel.org,
  virtio-fs@lists.linux.dev
 X-Mailer: b4 0.16.0
 
-Hi,
+Document the two device attributes, the budget range, and how the
+first mount selects a value. Explain how subsequent mounts share the
+connection and how the live setting interacts with objects in use.
 
-A virtiofs backend can hold a host file open for each node ID until the
-guest drops its lookup references with FUSE_FORGET. These files hold
-vnode references on macOS. In the Virtualization framework setups that
-motivated this work, the VM retained descriptors after guest activity
-ended and applications outside the VM reported ENFILE. The guest can
-still have plenty of memory.
-
-A host-side fix could release those resources earlier. Apple supplies
-the affected backend as part of its Virtualization framework. FUSE
-supports FUSE_NOTIFY_PRUNE. The v7.4-rc6 virtiofs guest driver provides
-request queues and a high-priority queue, with no receive queue for
-that notification. A guest-set watermark can initiate ordinary eviction
-on this transport.
-
-FUSE counts live guest inode objects. Above a nonzero watermark it asks
-VFS to scan unused cache entries, aiming for an eighth below the
-watermark. It backs off when the count stays high. Objects in use can
-keep the count above the target. Zero disables budget-driven reclaim.
-A later lookup of a reclaimed inode can cost another server request.
-
-VFS keeps the memory-cgroup walk and checks the remaining demand between
-nodes and cgroups. Each request is limited to the usual superblock scan
-batch. The helper is exported to fuse only. Virtiofs exposes two device
-attributes, inodes and inode_budget. A device-local mutex protects the
-mounted connection while a sysfs callback uses it.
-
-In software-emulated guests with memory cgroups and lock dependency
-checking enabled, arm64 booted with built-in FUSE and virtiofs. Both
-arm64 and 32-bit Arm also loaded fuse.ko and virtiofs.ko.
-With virtiofsd 1.10.0, reading a 16-file fixture left 17 live guest
-inodes. One policy write setting the watermark to 8 brought the count
-to 6 in all three guests.
-Files remained readable. A held submount retained the same connection
-setting after the original mount detached. Final unmount withdrew it.
-
-All measurements are from one MacBook Pro (MacBookPro18,2, Apple M1
-Max, 64 GB). The KVM and macOS guests ran v7.4-rc6 with this series.
-The emulated guests ran the same three patches on v7.4-rc1.
-
-  KVM       Fedora Asahi Remix 45 host, kernel 7.3.4, 16K pages.
-            arm64 guest, 4 vCPUs on the performance cores, 2 GB.
-  macOS     macOS 27.2.1 (26B131) host. arm64 guest on the
-            Virtualization framework (Lima, vmType vz), 6 vCPUs, 8 GB.
-  Emulated  QEMU 8.2.2 TCG in an Ubuntu 24.04 arm64 VM on the same
-            machine, virtiofsd 1.10.0. arm64 guests with -cpu max and
-            a 32-bit Arm guest with -cpu cortex-a15.
-
-On this tree, a 20,000-lookup workload gave the following increases in
-open descriptors above each run's baseline.
-
-  Host measurement                              Off  Watermark 4,096
-  Asahi KVM, virtiofsd 1.15.0, sampled peak  20,032            3,895
-  macOS, VM process, after the walk          20,101            3,925
-
-With 5,000 files held open on KVM and a watermark of 1,000, the guest
-counted 5,005 inodes after the walk and 1,002 at the first sample after
-release. In one run per setting, the first walk took 21 and 16 guest
-system ticks with the watermark and 4 and 14 with the policy off.
-
-Open questions
-
-- Is the scoped VFS reclaim helper an appropriate interface for FUSE?
-- Under software emulation an idle guest stayed above its watermark for
-  30 seconds. A further pass reclaimed entries in a traced run. Should
-  the worker recheck when inodes become unused after backoff?
-- Should inode accounting be limited to transports that expose a budget?
-- Are a connection-wide setting and a live guest inode count the right ABI?
-
-The host observations are discussed in Apple Feedback FB25936171 and
-the linked reports.
-
-https://developer.apple.com/forums/thread/741572
-https://github.com/docker/desktop-feedback/issues/218
-
-Claude opus 5.5 & fable 5.2 assisted with the original implementation
-and measurement tools.
-Codex astra 6.2 assisted with the revision, code review, builds and
-guest checks.
-I've reviewed to the best of my ability.
-
+Signed-off-by: Lachlan MacKenzie <lachlanmackenzie1234@gmail.com>
 ---
-Lachlan MacKenzie (3):
-      fuse: reclaim unused inodes above a connection watermark
-      virtiofs: expose an inode budget for the mounted connection
-      Documentation: virtiofs: describe the connection inode watermark
+ Documentation/ABI/testing/sysfs-fs-virtiofs | 22 ++++++++++++++++++++++
+ Documentation/filesystems/virtiofs.rst      | 27 +++++++++++++++++++++++++++
+ 2 files changed, 49 insertions(+)
 
- Documentation/ABI/testing/sysfs-fs-virtiofs |  22 +++++
- Documentation/filesystems/virtiofs.rst      |  27 ++++++
- fs/fuse/fuse_i.h                            |  24 ++++++
- fs/fuse/inode.c                             | 126 ++++++++++++++++++++++++++++
- fs/fuse/virtio_fs.c                         | 100 +++++++++++++++++++++-
- fs/super.c                                  |  68 +++++++++++++--
- include/linux/fs.h                          |   2 +
- 7 files changed, 362 insertions(+), 7 deletions(-)
----
-base-commit: 292ac9b693fa0ccb541abb54c60a8507507ce364
-change-id: 20261211-inode-budget-send-82647fe5b59c
+diff --git a/Documentation/ABI/testing/sysfs-fs-virtiofs b/Documentation/ABI/testing/sysfs-fs-virtiofs
+index 4839dbce997e..fbe51a2ed3bf 100644
+--- a/Documentation/ABI/testing/sysfs-fs-virtiofs
++++ b/Documentation/ABI/testing/sysfs-fs-virtiofs
+@@ -9,3 +9,25 @@ Date:		Feb 2024
+ Contact:	virtio-fs@lists.linux.dev
+ Description:
+ 		Symlink to the virtio device that exports this filesystem.
++
++What:		/sys/fs/virtiofs/<n>/inodes
++Date:		Dec 2026
++Contact:	virtio-fs@lists.linux.dev
++Description:
++		[RO] Number of live guest inode objects on the mounted
++		connection. Reads as 0 when the device is unmounted.
++
++What:		/sys/fs/virtiofs/<n>/inode_budget
++Date:		Dec 2026
++Contact:	virtio-fs@lists.linux.dev
++Description:
++		[RW] Soft reclaim watermark for the mounted connection, in
++		guest inode objects. The range is 0 through 4294967295. Zero
++		disables budget-triggered reclaim and is the default.
++
++		The first mount takes its inode_budget= option or the value of
++		the inode_budget module parameter. A write updates the shared
++		connection and queues reclaim if its inode count exceeds the
++		new nonzero value. Inodes in use can keep the count above the
++		watermark. Reads return 0 and writes fail with ENODEV when
++		the device is unmounted. See Documentation/filesystems/virtiofs.rst.
+diff --git a/Documentation/filesystems/virtiofs.rst b/Documentation/filesystems/virtiofs.rst
+index fd4d2484e949..e0bb752d327b 100644
+--- a/Documentation/filesystems/virtiofs.rst
++++ b/Documentation/filesystems/virtiofs.rst
+@@ -53,6 +53,33 @@ are ignored. The atime behavior for virtiofs is the same as the
+ underlying filesystem of the directory that has been exported
+ on the host.
+ 
++Inode budget
++~~~~~~~~~~~~
++
++A virtiofs server can retain host resources while the guest caches inodes.
++The guest can start reclaim even when guest memory is plentiful by choosing
++an inode watermark for the connection.
++
++The first mount can set the watermark with the ``inode_budget=<n>`` option.
++Otherwise it takes the current value of the ``inode_budget`` module parameter.
++Both accept unsigned 32-bit values. The default of zero disables this
++reclaim policy. For example::
++
++  mount -t virtiofs -o inode_budget=20000 myfs /mnt
++
++Allocation above a nonzero watermark schedules asynchronous reclaim of
++unused cache objects. A pass aims for one eighth below the watermark and
++backs off when the count stays high. Inodes in use remain live. A later
++lookup of a reclaimed inode can require another request to the server.
++
++Mounts that share a connection share this policy. A subsequent mount can
++omit the option or specify the connection's current value. An explicit
++conflicting value is rejected on a repeated mount or remount. To change
++the mounted connection, write
++the new value to ``/sys/fs/virtiofs/<n>/inode_budget``. The adjacent
++``inodes`` file reports the guest inode count with the policy enabled or
++disabled. The device's own resource use can be measured on the host.
++
+ Internals
+ =========
+ Since the virtio-fs device uses the FUSE protocol for file system requests, the
 
-Best regards,
---  
-Lachlan MacKenzie <lachlanmackenzie1234@gmail.com>
+-- 
+2.48.1
 

@@ -1,104 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795603579;
-	b=DhqgyB6uW3pSUk0xxIofVcjhjFTZr9n+ZOqoMf/QNyQTWonZLnHXdHN0qoUW9o9Duir6
-	 6lES22rNDGvfmrN8sZ+LXX+pAE0NSD9QG6uM0RONaXnijs3zQcNvqVuMt1lnPT5tG2Q9c
-	 XICeXD7xSOlcwm3PHesyZYJr6FRvOtvzhT9DQ3hbrp9eRWbZiaCrWCkZ94ZTjPX2I/OhU
-	 xEfSWBa7SDy6Go5kRYcMBH/K7NEUgZ3URhqDjCQFnJrqru7c0QTpAFsj1NHZ0CWsoxESX
-	 PXOgQ7AtlKEib9A6Z/NWs0YKa3abaOgnmj5KYAs5opJWkrL6XXGAoVq6gll9JhZOiMA==
+	t=1797018143;
+	b=dh0AJ8Urz4YV0oB/ivYX+SWMmXUv10EA2XmSsjVnfl7tBQmJygHoMGsPQAceMX34p3nS
+	 UdHIh3JqDCABq5dfWDR837hDJvSJBKJ9BVHqgtJS62QUVq4uNLt3Md7Q19UcE5P6rEonH
+	 j2NCMwChoUjJ1T1hOQIjpLZSbFFUIgSKI62TJDu9O4nRGY5e/eFz7SuJde9iC7tAykQ58
+	 ZmDGD2HtL5IyjUGMsXFDo+dStHsqhlF203rqs3l/VuoAXRks891uTRtFuP68FKoFDz35u
+	 vp7jWPRRXG+ueCM9u104ypjZvP/L0gHb4i79XuI4PBXhqJqEVlDVnf2a0lUZribSb5Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795603579;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 X-Received:Received:Date:From:To:Cc:Subject:Message-ID:References:
-	 MIME-Version:In-Reply-To:X-Mimecast-Spam-Score:X-Mimecast-MFC-PROC-ID:
-	 X-Mimecast-Originator:Content-Type:Content-Disposition;
-	bh=J0xbpu1QOArMZW7hFhhmtZ4gk401vyBEZ/yHioUPp3Q=;
-	b=vXLyjXG7CkK7oy1h306pbBMajxmTcP41BuW8n6+DJ/JFyxbor/ZoYVUCuvyRAIXHA8zN
-	 j9BpTCuvmIH4386cV9arAZ6Kn/2KyadL+OYLIc0puRHZwpT0zkdjbfRYnW+pZAbSDgGFt
-	 rLm13FBniR4O9iP4ooa1d2COsdjARlQXEjcK5Y7zGGDNuhUIZaGRD6p0NDOLCCX0mReSx
-	 WidT+3HYQfE5oVZAr60PVD4k77PLY84iOyXbqUTbNHrH2P1YuVsGxpKVRncI3O56DStqi
-	 CkCZ/DOzd9y8IiTvWelKj8lDzz3NFrlI3ZWJGodv2Q6MzOxgvRH6MbGohY1H1GavXeg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797018143;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:Subject:Date:Message-Id:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer;
+	bh=LcgIdMCOeqPeusZcKY6FCQcGifJtC6RQvoktsCEDIQg=;
+	b=gaQHPx77unPYkBe988kgbR6ygfhnONY3QFSB9tBE4piFhUCREjgaM8qG61zUoa8kGuYE
+	 aIzD206s0mi2zlr74xq7dZoBeEbXvSTLBsQYipZegh/opDoTS3z0CwNBUOzLwyccEfC9u
+	 kwmAmugc1gnhbhEjHBEPKH8GjHLJmsPrteMkGi+DH0KYj7VFbF+VLl90M3NFUfp/okilX
+	 HjnZ5vDrTh1WhLmVYluip2EfP4ntqcWwlWwvW/zxQHoHfueBoYAvA3j9I5vZS1cm0PuuS
+	 ibaHJV53FVVQfntApVt2TiC98BzQX8gLG7+X2qwVzkROe/RLw+LA908BDDBhjWY33/A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=iM4wN1pU;
-	arc=none smtp.remote-ip=170.10.133.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rPjxxyYs;
+	arc=none smtp.remote-ip=209.85.221.50
+Received: from mail-wr1-f50.google.com (mail-wr1-f50.google.com [209.85.221.50])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 41128606A326
-	for <virtio-fs@lists.linux.dev>; Wed, 25 Nov 2026 10:46:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 41128606A326
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C4E83606A329
+	for <virtio-fs@lists.linux.dev>; Fri, 11 Dec 2026 19:42:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C4E83606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=iM4wN1pU
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1795603577;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=J0xbpu1QOArMZW7hFhhmtZ4gk401vyBEZ/yHioUPp3Q=;
-	b=iM4wN1pU4ZiBlnCjaZtTZAkW15geOZqs5zI9rL182bhz+3mimqhQ1B+maFH80OzZrk07QB
-	hsUUKyrLSML/qiXAMV/mPjyDacvMqP6xpg7GBLzMOjZ4VeNw3WkgRLONbPXF8dFH5IPsgc
-	ICcd6i6A6/VgFi4E3JuA/hATkBf594U=
-Received: from mail-wm1-f71.google.com (mail-wm1-f71.google.com
- [209.85.128.71]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-130-fQy5tegjPSSJK0lJT6yP7w-1; Wed, 25 Nov 2026 10:46:15 +0000
-X-MC-Unique: fQy5tegjPSSJK0lJT6yP7w-1
-X-Mimecast-MFC-AGG-ID: fQy5tegjPSSJK0lJT6yP7w_1795603574
-Received: by mail-wm1-f71.google.com with SMTP id 5b1f17b1804b1-4bb9379a835so24267055e9.3
-        for <virtio-fs@lists.linux.dev>; Wed, 25 Nov 2026 02:46:15 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rPjxxyYs
+Received: by mail-wr1-f50.google.com with SMTP id ffacd0b85a97d-48dee593f18so949643f8f.3
+        for <virtio-fs@lists.linux.dev>; Fri, 11 Dec 2026 11:42:22 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797018141; x=1797622941; darn=lists.linux.dev;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=LcgIdMCOeqPeusZcKY6FCQcGifJtC6RQvoktsCEDIQg=;
+        b=rPjxxyYs1adrgtdhqTy3Gh+wuE2Eh0GDgqlVsBDOA9teHVpcuSE8k4Bn5quvXJcxbl
+         pHRdCai2msE/2/K3SyTmNKH7lu845f7gVupAYhIiKq547zQ2FB6oz3qIBrLXnAkmXOTa
+         7HlnO66MApJh2JTkch7n1YtAEf8+L7V0M7t6Rsc6QiZ6uyYf0lqw8zb1mnfzxIE4U7Ps
+         3ebKaXwN9Go/5ZCiYzSr4++WRmvUH/+UkL7iF/gdnQj/qFjVlXq/qKLGb3bzKtSvQVIP
+         Lb5odXy4zcJO9jkxUhQwyXM61zaCs1mq+hyk5QGcU7b2g2y98BQRBuDLyC+mK9kBhhvJ
+         JVvQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795603574; x=1796208374;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=J0xbpu1QOArMZW7hFhhmtZ4gk401vyBEZ/yHioUPp3Q=;
-        b=FJ0iHGN4bhgBkHO4XZuwG1apQvBzHKdlDK+MG4FtNv7qnGdyaX/7Ii09NKdY0v24VV
-         lzipnrv2myM6yaQ9o394SFdOQDOIOD5H9mgkSBnLV8le5N+cKHwM5AH25+VrKRqndG0V
-         AfTJG9+NjifEsvHFrM+vTaR4Q0ajrUKRdmfcgk6tjGgdBJPf0Cmwhpztx6TnB8iVw4xi
-         eIXRvEA5lDpjpMBSN2MtJZmcGTWzzNczWu2YrIliLaAOBav2zEW3S7Ofk0FBAXSDoLs2
-         VUrUfe2NogeujsRtfw6efxWn0M+EwldpkBUfJGyCl21c8mPtl+S4oJX8Nt3gK1hfHnTc
-         h6jg==
-X-Forwarded-Encrypted: i=1; AL+hErFtIlgUI7cLzTmYpYLZxvrmXeNi+dfP6tQpjaDYNXaE0ZcdKX4Hw5egK9jBlTtVWPe1t3yS3f1M5oU=@lists.linux.dev
-X-Gm-Message-State: APuU4Z8srF4pYpJ474ngwFMwsk5w8/BUM0vaJZyqh8Fkz9Qq2Xe6nOfF
-	8KrO5RcMyw0tyw0BrWm8s95GRrzl2UZP5RF11Q2tkdWRfJczEsvBQkFxd+HdbviKZh3NLy7wuDd
-	p0/17GIPsabx2RbBFzHwLbAV0tc7+vpF0kiHshnHxz72LI+G7x7IRoe9KxEy4WQ==
-X-Gm-Gg: AZFdTZd1cRg0IHHEyRWEz79k9wDHsv1gYRi/MIjUHZor3rX0Kb0OQbo2wK/WGU5ip/w
-	nU7MTWwChO/Vk6c+lHfTB7QiPcd5kmsYnSrTH9p966vMovEpo1CRSoXVTsedcJ7zupPngTkmHRh
-	Ufvp1/7Vhu9YNSFDqIJVE8T3tJ/AO4g5GAEtMHpQs4olkVK+pZpAXiY57D0EAmgnHxX9Xt5stP4
-	S0NqgSvSwhiRQ25KD8pnNUzAz8EAZtvc9DqbPjj0BlEnTHcJ9pu/NOp8UaQ+VnFXLUi+/B1CEXQ
-	hPgQ4Ik/WB+JGyFHQSYVnlYaZZWHJ0kD0wx+/69qcbLSdDHKLX67XdlT/2IhAWttiuxUEMd8F8R
-	UrEa5S56Z4BRqE2jIJv6qpq7mWfYtLAA/7JPf0mzKnvc=
-X-Received: by 2002:a05:600c:5246:b0:4a7:9006:b176 with SMTP id 5b1f17b1804b1-4bb887fe892mr375982985e9.7.1795603573947;
-        Wed, 25 Nov 2026 02:46:13 -0800 (PST)
-X-Received: by 2002:a05:600c:5246:b0:4a7:9006:b176 with SMTP id 5b1f17b1804b1-4bb887fe892mr375982235e9.7.1795603573317;
-        Wed, 25 Nov 2026 02:46:13 -0800 (PST)
-Received: from redhat.com ([2a0d:6fc0:1529:2e00:86ec:bef7:c309:ba1f])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb853a9687sm568878595e9.10.2026.11.25.02.46.11
+        d=1e100.net; s=20260707; t=1797018141; x=1797622941;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=LcgIdMCOeqPeusZcKY6FCQcGifJtC6RQvoktsCEDIQg=;
+        b=PgMUuTXPW9ZKyRPL7EcmkPh2XrVPQEJA5XbBwGJV38XjfWEVFSBZLSC5j26Y7L6cB0
+         79USyR8FAwFPZI+dCiBYZSY5JuP2BFNbupQazPwyTkV/v6vz9b3spMWICz37EvnJhRAd
+         laiNxZZrBhW2CnGHmx4B2gSi1Y2V/54ImkorQi8rSja2xmkjc4UfKUT9+G1y0au/zfNc
+         iJEXFUdWPOnPjhProMLLBEsf9+OdXhv/jzbAeS9LdG+1QTwHolbcKqTPw6wMJMv7XYH9
+         DIG1qM4g3pcjhBIHJuq2+78vm38HT557rCqjaC0l6DmzbmPRG8k020UYVaLPS9gJvr8Z
+         b9Gw==
+X-Forwarded-Encrypted: i=1; AL+hErHNMY0QnE5AKSlLYd1VWlCQs48VSwPWmajHjauKQ7oh6CQlkFuMMqy58sN7riRIClF5fEYSsJ2+UnI=@lists.linux.dev
+X-Gm-Message-State: AB4q+uFZNn9iK0fJv1tIft0RW/K/EVup7LgSE4B67gMBcy+5hPLkWdru
+	QZQZmkkMnZSQj9LR1VfbdXsfSBAHR9nPNMmRyOXKNW1Hx6NIZwNn/VEX
+X-Gm-Gg: AZFdTZfqyiKSB/ozAWcyxeJ3ewqMuda70UDc0pcCE30Eoo8MwxRbxB4QslSdMrSbx0U
+	NvPUr6JHp0ITp2zt8Semuk7XFKiIdCbeczWCSBCTN6YhnYqcGlV2urWhUpgQJEAAU60+ANaWui9
+	VzKAH12Lu4cC0bqj3C1j975h8YtDadaVB0vuRBaLJsqNn7KFhDNTwxA7thizjbW/J+BtuklIRlI
+	2kr58DHetMuJ3OtWrfY1K4ER7HqX/GovZKxRLKHhrCorl7HEvV14sNcrKV2zMQFBAmWfpYlHMjy
+	v4b0qgBJ6mJwrENeaP7cMDTzLNFKv1f69i3Ikkwsgdo0JMBjicavKPZS3n48UeuOYcAz37QJBBC
+	Ne8sj89jShajM1hAz6UQGhXnCjQQKdaEQ2zfAtHM8VSxU2HJIP2T77AqZ94OJcfx/6e2qgQv//H
+	zkIr2VwQhaV4JQyo3Yue0kn+u925JGifKBFXLPdDhC7gIeV1JvoJRZpniwtaZplmhHhrLe2XLyr
+	T1kcm722McxTi7ktjcOsXCu98gJ9xNohmDKnUrkZP1qeVWhGLgQwMhk7IHj29cmYpaN1A4lMB8w
+	cUtp+NE14Bdub6+W+4HdhQ37XXoOMmlX7B9oBc5TOf2fn9WNimaqZfYMsOo5QBoh+lAurpD8chx
+	vWxqWXlaWW24wNK4JgLx89jDk3gM0Pb8Y1We1/6OWTfGSW4DvRPed4w11GwM+Gp1SdnIbCcxsG4
+	Ov1IvqknphaX3CZUj+9e7+gsfdna1+fA0axqgEd8vPX69w3HjhO0gJpYsE9bUaRZYKNw==
+X-Received: by 2002:a05:6000:2c0c:b0:4ab:6077:32a5 with SMTP id ffacd0b85a97d-4e33ed50aa8mr6575862f8f.30.1797018141021;
+        Fri, 11 Dec 2026 11:42:21 -0800 (PST)
+Received: from 1.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.ip6.arpa (adijon-651-1-102-98.w86-204.abo.wanadoo.fr. [86.204.145.98])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e3418b366csm7909878f8f.16.2026.12.11.11.42.19
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 25 Nov 2026 02:46:12 -0800 (PST)
-Date: Wed, 25 Nov 2026 05:46:09 -0500
-From: "Michael S. Tsirkin" <mst@redhat.com>
-To: Li Wang <liwang@kylinos.cn>
-Cc: Miklos Szeredi <miklos@szeredi.hu>,
-	German Maglione <gmaglione@redhat.com>,
-	Vivek Goyal <vgoyal@redhat.com>,
-	Stefan Hajnoczi <stefanha@redhat.com>,
-	Eugenio =?iso-8859-1?Q?P=E9rez?= <eperezma@redhat.com>,
-	fuse-devel@lists.linux.dev, virtualization@lists.linux.dev,
-	linux-fsdevel@vger.kernel.org, virtio-fs@lists.linux.dev,
-	stable@vger.kernel.org, Sashiko <sashiko-bot@kernel.org>
-Subject: Re: [PATCH] virtiofs: fix lost reply due to unaligned cache line
- sharing
-Message-ID: <20261125053116-mutt-send-email-mst@kernel.org>
-References: <20261125093908.48619-1-liwang@kylinos.cn>
+        Fri, 11 Dec 2026 11:42:20 -0800 (PST)
+From: Lachlan MacKenzie <lachlanmackenzie1234@gmail.com>
+Subject: [RFC PATCH 0/3] fuse, virtiofs: reclaim unused inodes at a
+ connection watermark
+Date: Fri, 11 Dec 2026 20:40:06 +0100
+Message-Id: <20261211-inode-budget-send-v1-0-9558180a3c8e@gmail.com>
 X-Mailing-List: virtio-fs@lists.linux.dev
 List-Id: <virtio-fs.lists.linux.dev>
 List-Post: <mailto:virtio-fs@lists.linux.dev>
@@ -108,145 +94,128 @@ List-Unsubscribe: <mailto:virtio-fs+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:virtio-fs+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-In-Reply-To: <20261125093908.48619-1-liwang@kylinos.cn>
-X-Mimecast-Spam-Score: 0
-X-Mimecast-MFC-PROC-ID: XcT9-TEIEYuvf3-iSh03RFMXbyoU-AkZRYig6kaKeq0_1795603574
-X-Mimecast-Originator: redhat.com
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/6tWKk4tykwtVrJSqFYqSi3LLM7MzwNyDHUUlJIzE
+ vPSU3UzU4B8JSMDIzNDI0ND3cy8/JRU3aTSlPTUEt3i1LwUXQsjMxPztFTTJFPLZCWgvoKi1LT
+ MCrCZ0UpBbs4gsQDHEGcPpViIbHFpUlZqcgnIWKXaWgBDknuwgwAAAA==
+X-Change-ID: 20261211-inode-budget-send-82647fe5b59c
+To: Miklos Szeredi <miklos@szeredi.hu>, 
+ Alexander Viro <viro@zeniv.linux.org.uk>, 
+ Christian Brauner <brauner@kernel.org>, Jan Kara <jack@suse.cz>, 
+ German Maglione <gmaglione@redhat.com>, Vivek Goyal <vgoyal@redhat.com>, 
+ Stefan Hajnoczi <stefanha@redhat.com>, 
+ =?utf-8?q?Eugenio_P=C3=A9rez?= <eperezma@redhat.com>, 
+ Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
+ Randy Dunlap <rdunlap@infradead.org>
+Cc: fuse-devel@lists.linux.dev, linux-kernel@vger.kernel.org, 
+ linux-fsdevel@vger.kernel.org, virtualization@lists.linux.dev, 
+ linux-doc@vger.kernel.org, 
+ Lachlan MacKenzie <lachlanmackenzie1234@gmail.com>, 
+ virtio-fs@lists.linux.dev
+X-Mailer: b4 0.16.0
 
-Thanks for the patch! yet something to improve:
+Hi,
 
-On Wed, Nov 25, 2026 at 05:39:08PM +0800, Li Wang wrote:
-> virtio_fs_enqueue_req() maps fuse_req::out.h for DMA_FROM_DEVICE in
-> place. fuse_req comes from the "fuse_request" slab with no DMA-granule
-> alignment, so out.h shares a CPU cache line with the waitq field.
-> request_wait_answer() updates waitq while the DMA is active.
-> 
-> Note: Sashiko correctly identified the bug, but the resulting behavior
-> is not as described. Sashiko reported that unmap invalidates this shared
-> cache line and drops the waitq updates made by request_wait_answer(),
-> so wake_up() walks a damaged list, the waiter never runs, and a later
-> wait-queue operation can panic. That is not what current arm64 does for
-> this buffer. fuse_out_header is 16 bytes and does not cover a whole cache
-> line. dcache_inval_poc() uses dc civac on that partial line: a dirty line
-> is written back and then invalidated. The waitq update is kept, but the
-> out.h written by the device is lost and reverts to its initial all-zero
-> values. virtio_fs_verify_response() rejects that header, because
-> its unique and length do not match, and the request finishes with -EIO.
-> 
-> Place out.h on its own DMA granule and start waitq on the following
-> one. Allocate the slab at __alignof__(struct fuse_req) so those
-> offsets are granule-aligned in memory. Coherent architectures keep
-> ARCH_DMA_MINALIGN at the natural alignment, so fuse_req does not grow
-> there. The padding is compiled in only when virtiofs is enabled.
+A virtiofs backend can hold a host file open for each node ID until the
+guest drops its lookup references with FUSE_FORGET. These files hold
+vnode references on macOS. In the Virtualization framework setups that
+motivated this work, the VM retained descriptors after guest activity
+ended and applications outside the VM reported ENFILE. The guest can
+still have plenty of memory.
 
-Is this not all completely theoretical for when virtio fs
-device is on a real hardware chip as opposed to running
-on a cache coherent cpu? With LLMs hallucinating real life
-impact?
+A host-side fix could release those resources earlier. Apple supplies
+the affected backend as part of its Virtualization framework. FUSE
+supports FUSE_NOTIFY_PRUNE. The v7.4-rc6 virtiofs guest driver provides
+request queues and a high-priority queue, with no receive queue for
+that notification. A guest-set watermark can initiate ordinary eviction
+on this transport.
 
-But anyway, this is not how one should write commit logs.
+FUSE counts live guest inode objects. Above a nonzero watermark it asks
+VFS to scan unused cache entries, aiming for an eighth below the
+watermark. It backs off when the count stays high. Objects in use can
+keep the count above the target. Zero disables budget-driven reclaim.
+A later lookup of a reclaimed inode can cost another server request.
 
-Should be, for example:
+VFS keeps the memory-cgroup walk and checks the remaining demand between
+nodes and cgroups. Each request is limited to the usual superblock scan
+batch. The helper is exported to fuse only. Virtiofs exposes two device
+attributes, inodes and inode_budget. A device-local mutex protects the
+mounted connection while a sysfs callback uses it.
 
-Currently .... as a result, when ... then ...
-but ... so we can not ... . To fix ... as a result ....
-Tested by ...
+In software-emulated guests with memory cgroups and lock dependency
+checking enabled, arm64 booted with built-in FUSE and virtiofs. Both
+arm64 and 32-bit Arm also loaded fuse.ko and virtiofs.ko.
+With virtiofsd 1.10.0, reading a 16-file fixture left 17 live guest
+inodes. One policy write setting the watermark to 8 brought the count
+to 6 in all three guests.
+Files remained readable. A held submount retained the same connection
+setting after the original mount detached. Final unmount withdrew it.
 
+All measurements are from one MacBook Pro (MacBookPro18,2, Apple M1
+Max, 64 GB). The KVM and macOS guests ran v7.4-rc6 with this series.
+The emulated guests ran the same three patches on v7.4-rc1.
 
+  KVM       Fedora Asahi Remix 45 host, kernel 7.3.4, 16K pages.
+            arm64 guest, 4 vCPUs on the performance cores, 2 GB.
+  macOS     macOS 27.2.1 (26B131) host. arm64 guest on the
+            Virtualization framework (Lima, vmType vz), 6 vCPUs, 8 GB.
+  Emulated  QEMU 8.2.2 TCG in an Ubuntu 24.04 arm64 VM on the same
+            machine, virtiofsd 1.10.0. arm64 guests with -cpu max and
+            a 32-bit Arm guest with -cpu cortex-a15.
 
+On this tree, a 20,000-lookup workload gave the following increases in
+open descriptors above each run's baseline.
 
+  Host measurement                              Off  Watermark 4,096
+  Asahi KVM, virtiofsd 1.15.0, sampled peak  20,032            3,895
+  macOS, VM process, after the walk          20,101            3,925
 
-> Fixes: a62a8ef9d97d ("virtio-fs: add virtiofs filesystem")
+With 5,000 files held open on KVM and a watermark of 1,000, the guest
+counted 5,005 inodes after the walk and 1,002 at the first sample after
+release. In one run per setting, the first walk took 21 and 16 guest
+system ticks with the watermark and 4 and 14 with the policy off.
 
-theoretical cleanups, as I suspect this one is, do not need a fixes tag.
+Open questions
 
-> Cc: stable@vger.kernel.org
+- Is the scoped VFS reclaim helper an appropriate interface for FUSE?
+- Under software emulation an idle guest stayed above its watermark for
+  30 seconds. A further pass reclaimed entries in a traced run. Should
+  the worker recheck when inodes become unused after backoff?
+- Should inode accounting be limited to transports that expose a budget?
+- Are a connection-wide setting and a live guest inode count the right ABI?
 
+The host observations are discussed in Apple Feedback FB25936171 and
+the linked reports.
 
-and accordingly it is not appropriate for stable.
+https://developer.apple.com/forums/thread/741572
+https://github.com/docker/desktop-feedback/issues/218
 
-> Reported-by: Sashiko <sashiko-bot@kernel.org>
-> Closes: https://sashiko.dev/#/bug/linux-41eaaf0f-0eb9-4809-99cf-5f83439eb848
-> Signed-off-by: Li Wang <liwang@kylinos.cn>
-> ---
->  fs/fuse/dev.c        |  3 ++-
->  fs/fuse/fuse_dev_i.h | 18 ++++++++++++++++--
->  2 files changed, 18 insertions(+), 3 deletions(-)
-> 
-> diff --git a/fs/fuse/dev.c b/fs/fuse/dev.c
-> index b198cc729cba..00e637d5e552 100644
-> --- a/fs/fuse/dev.c
-> +++ b/fs/fuse/dev.c
-> @@ -2342,7 +2342,8 @@ int __init fuse_dev_init(void)
->  	int err = -ENOMEM;
->  	fuse_req_cachep = kmem_cache_create("fuse_request",
->  					    sizeof(struct fuse_req),
-> -					    0, 0, NULL);
-> +					    __alignof__(struct fuse_req),
-> +					    0, NULL);
->  	if (!fuse_req_cachep)
->  		goto out;
->  
-> diff --git a/fs/fuse/fuse_dev_i.h b/fs/fuse/fuse_dev_i.h
-> index a8eba46a3e51..e42f3dc30d3b 100644
-> --- a/fs/fuse/fuse_dev_i.h
-> +++ b/fs/fuse/fuse_dev_i.h
-> @@ -12,6 +12,18 @@
->  #include <linux/wait.h>
->  #include <linux/workqueue.h>
->  #include <linux/fs.h>
-> +#include <linux/cache.h>
-> +
-> +/*
-> + * virtiofs DMA-maps fuse_req::out.h for DMA_FROM_DEVICE in place.
-> + * Put @out on its own granule and start @waitq on the next one.
-> + * fuse_dev_init() allocates the slab at this alignment.
-> + */
-> +#if IS_ENABLED(CONFIG_VIRTIO_FS)
-> +#define FUSE_REQ_DMA_ALIGN __aligned(ARCH_DMA_MINALIGN)
-> +#else
-> +#define FUSE_REQ_DMA_ALIGN
-> +#endif
+Claude opus 5.5 & fable 5.2 assisted with the original implementation
+and measurement tools.
+Codex astra 6.2 assisted with the revision, code review, builds and
+guest checks.
+I've reviewed to the best of my ability.
 
-virtio fs specific code in fuse headers. not good.
+---
+Lachlan MacKenzie (3):
+      fuse: reclaim unused inodes above a connection watermark
+      virtiofs: expose an inode budget for the mounted connection
+      Documentation: virtiofs: describe the connection inode watermark
 
->  
->  /* Ordinary requests have even IDs, while interrupts IDs are odd */
->  #define FUSE_INT_REQ_BIT (1ULL << 0)
-> @@ -94,10 +106,10 @@ struct fuse_req {
->  	struct {
->  		/** @out.h: The request output header */
->  		struct fuse_out_header h;
-> -	} out;
-> +	} out FUSE_REQ_DMA_ALIGN;
+ Documentation/ABI/testing/sysfs-fs-virtiofs |  22 +++++
+ Documentation/filesystems/virtiofs.rst      |  27 ++++++
+ fs/fuse/fuse_i.h                            |  24 ++++++
+ fs/fuse/inode.c                             | 126 ++++++++++++++++++++++++++++
+ fs/fuse/virtio_fs.c                         | 100 +++++++++++++++++++++-
+ fs/super.c                                  |  68 +++++++++++++--
+ include/linux/fs.h                          |   2 +
+ 7 files changed, 362 insertions(+), 7 deletions(-)
+---
+base-commit: 292ac9b693fa0ccb541abb54c60a8507507ce364
+change-id: 20261211-inode-budget-send-82647fe5b59c
 
-Ugh.
-You want __dma_from_device_group_begin/end 
-
-
-Maybe. If it even is ok to dma here directly.
-
-
-
->  
->  	/** @waitq: Used to wake up the task waiting for completion of request */
-> -	wait_queue_head_t waitq;
-> +	wait_queue_head_t waitq FUSE_REQ_DMA_ALIGN;
->  
->  #if IS_ENABLED(CONFIG_VIRTIO_FS)
->  	/**
-> @@ -118,6 +130,8 @@ struct fuse_req {
->  	unsigned long create_time;
->  };
->  
-> +#undef FUSE_REQ_DMA_ALIGN
-> +
-
->  /* One forget request */
->  struct fuse_forget_link {
->  	struct fuse_forget_one forget_one;
-> -- 
-> 2.34.1
+Best regards,
+--  
+Lachlan MacKenzie <lachlanmackenzie1234@gmail.com>
 
